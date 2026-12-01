@@ -1,10 +1,11 @@
-void setup() {
-  pinMode(LED_BUILTIN, OUTPUT);
+void setup()
+{
+  pinMode(13, OUTPUT);
 }
-
-void loop() {
-  digitalWrite(LED_BUILTIN, HIGH);
+void loop()
+{
+  digitalWrite(13, HIGH);
   delay(1000);
-  digitalWrite(LED_BUILTIN, LOW);
+  digitalWrite(13, LOW);
   delay(1000);
 }
