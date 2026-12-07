@@ -1,0 +1,63 @@
+#include <DHT.h>
+#include <IRremote.hpp>
+
+DHT dht(2, DHT11);
+
+unsigned long lastRead = 0;
+bool alerts = true;
+float distance = -1;
+
+void setup() {
+  Serial.begin(9600);
+  dht.begin();
+  IrReceiver.begin(7);
+
+  pinMode(3, OUTPUT);
+  pinMode(4, INPUT);
+  pinMode(5, OUTPUT);
+  pinMode(6, OUTPUT);
+  pinMode(9, OUTPUT);
+}
+
+void loop() {
+  if (IrReceiver.decode()) {
+    int button = IrReceiver.decodedIRData.command;
+
+    if (button == 12) alerts = true;
+    if (button == 24) alerts = false;
+
+    IrReceiver.resume();
+  }
+
+  if (millis() - lastRead >= 2000) {
+    lastRead = millis();
+
+    int light = analogRead(A0);
+    float temp = dht.readTemperature();
+    float hum = dht.readHumidity();
+
+    digitalWrite(3, LOW);
+    delayMicroseconds(2);
+    digitalWrite(3, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(3, LOW);
+
+    long duration = pulseIn(4, HIGH, 30000);
+    distance = duration * 0.0343 / 2;
+
+    if (duration == 0) distance = -1;
+
+    Serial.print("Light: ");
+    Serial.println(light);
+    Serial.print("Temperature: ");
+    Serial.println(temp);
+    Serial.print("Humidity: ");
+    Serial.println(hum);
+    Serial.print("Distance: ");
+    Serial.println(distance);
+  }
+
+  digitalWrite(5, alerts && distance >= 0 && distance < 20);
+  digitalWrite(6, alerts && distance >= 20 && distance <= 80);
+  digitalWrite(9, alerts && (distance > 80 || distance == -1));
+}
