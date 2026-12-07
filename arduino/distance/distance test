@@ -1,1 +1,23 @@
+void setup() {
+  Serial.begin(9600);
+  pinMode(3, OUTPUT);
+  pinMode(4, INPUT);
+}
 
+void loop() {
+  digitalWrite(3, LOW);
+  delayMicroseconds(2);
+  digitalWrite(3, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(3, LOW);
+
+  long duration = pulseIn(4, HIGH, 30000);
+
+  if (duration > 0) {
+    Serial.println(duration * 0.0343 / 2);
+  } else {
+    Serial.println("No reading");
+  }
+
+  delay(100);
+}
