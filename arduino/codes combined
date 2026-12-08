@@ -6,6 +6,11 @@ DHT dht(2, DHT11);
 unsigned long lastRead = 0;
 bool alerts = true;
 float distance = -1;
+int threshold = 25;
+
+char command[4];
+int length = 0;
+bool invalid = false;
 
 void setup() {
   Serial.begin(9600);
@@ -21,14 +26,38 @@ void setup() {
 
 void loop() {
   while (Serial.available()) {
-    char cmd = Serial.read();
+    char c = Serial.read();
 
-    if (cmd == '1') alerts = true;
-    else if (cmd == '0') alerts = false;
-    else continue;
+    if (c == '\n') {
+      command[length] = '\0';
 
-    Serial.print("Alerts: ");
-    Serial.println(alerts);
+      if (!invalid && length == 1 && command[0] == '1') {
+        alerts = true;
+      }
+      else if (!invalid && length == 1 && command[0] == '0') {
+        alerts = false;
+      }
+      else if (!invalid && length == 3 && command[0] == 'T'
+               && isDigit(command[1]) && isDigit(command[2])) {
+        int value = atoi(command + 1);
+
+        if (value >= 15 && value <= 60) {
+          threshold = value;
+        }
+      }
+
+      length = 0;
+      invalid = false;
+    }
+    else if (c != '\r') {
+      if (length < 3) {
+        command[length] = c;
+        length++;
+      }
+      else {
+        invalid = true;
+      }
+    }
   }
 
   if (IrReceiver.decode()) {
@@ -60,15 +89,24 @@ void loop() {
 
     Serial.print("Light: ");
     Serial.println(light);
+
     Serial.print("Temperature: ");
     Serial.println(temp);
+
     Serial.print("Humidity: ");
     Serial.println(hum);
+
     Serial.print("Distance: ");
     Serial.println(distance);
+
+    Serial.print("Threshold: ");
+    Serial.println(threshold);
+
+    Serial.print("Alerts: ");
+    Serial.println(alerts);
   }
 
-digitalWrite(5, alerts && distance >= 2 && distance < 25);
-digitalWrite(6, alerts && distance >= 25 && distance <= 80);
-digitalWrite(9, alerts && distance > 80);
+  digitalWrite(5, alerts && distance >= 2 && distance < threshold);
+  digitalWrite(6, alerts && distance >= threshold && distance <= 80);
+  digitalWrite(9, alerts && distance > 80 && distance <= 400);
 }
