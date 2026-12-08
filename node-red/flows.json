@@ -1,11 +1,123 @@
 [
-   {
+    {
         "id": "0ef1522cef5c212c",
         "type": "tab",
         "label": "Flow 1",
         "disabled": false,
         "info": "",
         "env": []
+    },
+    {
+        "id": "d1357c909c0adf45",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM3",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "\\n",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "ef40d6d69bad74db",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "c561f6ee63d6888b",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "b03575adec5994a6",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "ef40d6d69bad74db",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "c561f6ee63d6888b",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "456321b466aa9ffe",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "b03575adec5994a6",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
     },
     {
         "id": "f3763ed2179c6ab6",
@@ -75,7 +187,7 @@
         "z": "0ef1522cef5c212c",
         "name": "Light",
         "group": "456321b466aa9ffe",
-        "order": 2,
+        "order": 3,
         "value": "payload",
         "valueType": "msg",
         "width": 3,
@@ -129,7 +241,7 @@
         "z": "0ef1522cef5c212c",
         "name": "Temperature",
         "group": "456321b466aa9ffe",
-        "order": 4,
+        "order": 5,
         "value": "payload",
         "valueType": "msg",
         "width": 3,
@@ -183,7 +295,7 @@
         "z": "0ef1522cef5c212c",
         "name": "Humidity",
         "group": "456321b466aa9ffe",
-        "order": 3,
+        "order": 4,
         "value": "payload",
         "valueType": "msg",
         "width": 3,
@@ -237,7 +349,7 @@
         "z": "0ef1522cef5c212c",
         "name": "Screen distance",
         "group": "456321b466aa9ffe",
-        "order": 1,
+        "order": 2,
         "value": "payload",
         "valueType": "msg",
         "width": 3,
@@ -292,7 +404,7 @@
         "group": "456321b466aa9ffe",
         "name": "Temperature chart",
         "label": "Temperature history",
-        "order": 5,
+        "order": 6,
         "chartType": "line",
         "category": "Temperature",
         "categoryType": "str",
@@ -354,7 +466,7 @@
         "group": "456321b466aa9ffe",
         "name": "Distance chart",
         "label": "Distance history",
-        "order": 6,
+        "order": 7,
         "chartType": "line",
         "category": "Distance",
         "categoryType": "str",
@@ -416,7 +528,7 @@
         "name": "LED alerts",
         "label": "LED alerts",
         "group": "456321b466aa9ffe",
-        "order": 0,
+        "order": 1,
         "width": 0,
         "height": 0,
         "passthru": false,
@@ -454,119 +566,62 @@
         "wires": []
     },
     {
-        "id": "d1357c909c0adf45",
-        "type": "serial-port",
-        "name": "",
-        "serialport": "COM3",
-        "serialbaud": "9600",
-        "databits": 8,
-        "parity": "none",
-        "stopbits": 1,
-        "waitfor": "",
-        "dtr": "none",
-        "rts": "none",
-        "cts": "none",
-        "dsr": "none",
-        "newline": "\\n",
-        "bin": "false",
-        "out": "char",
-        "addchar": "",
-        "responsetimeout": 10000
-    },
-    {
-        "id": "456321b466aa9ffe",
-        "type": "ui-group",
-        "name": "Group 1",
-        "page": "b03575adec5994a6",
-        "width": 6,
-        "height": 1,
-        "order": 1,
+        "id": "11daf29f0a7a3b44",
+        "type": "ui-slider",
+        "z": "0ef1522cef5c212c",
+        "group": "456321b466aa9ffe",
+        "name": "Distance slider",
+        "label": "Distance warning (cm)",
+        "tooltip": "",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "thumbLabel": "always",
+        "showTicks": "always",
+        "min": "15",
+        "max": "60",
+        "step": "5",
         "className": "",
-        "visible": true,
-        "disabled": false,
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 160,
+        "y": 520,
+        "wires": [
+            [
+                "8625093eb16d6935"
+            ]
+        ]
     },
     {
-        "id": "b03575adec5994a6",
-        "type": "ui-page",
-        "name": "Page 1",
-        "ui": "ef40d6d69bad74db",
-        "path": "/page1",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "c561f6ee63d6888b",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": 0,
-                "cols": 3
-            },
-            {
-                "name": "Tablet",
-                "px": 576,
-                "cols": 6
-            },
-            {
-                "name": "Small Desktop",
-                "px": 768,
-                "cols": 9
-            },
-            {
-                "name": "Desktop",
-                "px": 1024,
-                "cols": 12
-            }
-        ],
-        "tabs": [],
-        "untabbedGroups": "tabs",
-        "order": 1,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
+        "id": "8625093eb16d6935",
+        "type": "function",
+        "z": "0ef1522cef5c212c",
+        "name": "Set distance",
+        "func": "let limit = Number(msg.payload);\n\nif (!Number.isInteger(limit) || limit < 15 || limit > 60) {\n    return null;\n}\n\nmsg.payload = \"T\" + limit;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 520,
+        "wires": [
+            [
+                "792ff6b4e6f85904"
+            ]
+        ]
     },
     {
-        "id": "ef40d6d69bad74db",
-        "type": "ui-base",
-        "name": "My Dashboard",
-        "path": "/dashboard",
-        "appIcon": "",
-        "includeClientData": true,
-        "acceptsClientConfig": [
-            "ui-notification",
-            "ui-control"
-        ],
-        "showPathInSidebar": false,
-        "headerContent": "page",
-        "navigationStyle": "default",
-        "titleBarStyle": "default",
-        "showReconnectNotification": true,
-        "notificationDisplayTime": 1,
-        "showDisconnectNotification": true,
-        "allowInstall": false
-    },
-    {
-        "id": "c561f6ee63d6888b",
-        "type": "ui-theme",
-        "name": "Default Theme",
-        "colors": {
-            "surface": "#fcfcfd",
-            "primary": "#0d74ce",
-            "bgPage": "#f9f9fb",
-            "groupBg": "#ffffff",
-            "groupOutline": "#d9d9e0"
-        },
-        "sizes": {
-            "density": "default",
-            "pagePadding": "12px",
-            "groupGap": "12px",
-            "groupBorderRadius": "4px",
-            "widgetGap": "12px"
-        }
-    },
-    {
-        "id": "03cda1eb61f8a1c3",
+        "id": "4e862602e2d101bd",
         "type": "global-config",
         "env": [],
         "modules": {
