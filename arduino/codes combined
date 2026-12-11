@@ -12,6 +12,76 @@ char command[4];
 int length = 0;
 bool invalid = false;
 
+// Reaction Rush
+int gameState = 0;
+unsigned long gameStart = 0;
+unsigned long waitTime = 0;
+
+void startGame() {
+  if (gameState != 0) return;
+
+  if (digitalRead(8) == LOW) {
+    Serial.println("Rush: Release button");
+    return;
+  }
+
+  randomSeed(micros());
+  waitTime = random(1500, 4001);
+
+  digitalWrite(5, HIGH);
+  digitalWrite(6, LOW);
+  digitalWrite(9, LOW);
+
+  gameStart = millis();
+  gameState = 1;
+
+  Serial.println("Rush: Wait");
+}
+
+void reactionRush() {
+  unsigned long now = millis();
+
+  if (gameState == 1) {
+    if (digitalRead(8) == LOW) {
+      Serial.println("Rush: Too early");
+      gameState = 3;
+      gameStart = now;
+    }
+    else if (now - gameStart >= waitTime) {
+      digitalWrite(5, LOW);
+      digitalWrite(6, HIGH);
+
+      gameStart = millis();
+      gameState = 2;
+
+      Serial.println("Rush: Go");
+    }
+  }
+  else if (gameState == 2) {
+    if (digitalRead(8) == LOW) {
+      Serial.print("Rush: ");
+      Serial.println(now - gameStart);
+
+      digitalWrite(6, LOW);
+      digitalWrite(9, HIGH);
+
+      gameState = 3;
+      gameStart = now;
+    }
+    else if (now - gameStart >= 5000) {
+      Serial.println("Rush: Timeout");
+      digitalWrite(6, LOW);
+      gameState = 3;
+      gameStart = now;
+    }
+  }
+  else if (gameState == 3) {
+    if (now - gameStart >= 1500) {
+      gameState = 0;
+    }
+  }
+}
+
 void setup() {
   Serial.begin(9600);
   dht.begin();
@@ -22,9 +92,12 @@ void setup() {
   pinMode(5, OUTPUT);
   pinMode(6, OUTPUT);
   pinMode(9, OUTPUT);
+  pinMode(8, INPUT_PULLUP);
 }
 
 void loop() {
+
+  // Serial commands
   while (Serial.available()) {
     char c = Serial.read();
 
@@ -36,6 +109,9 @@ void loop() {
       }
       else if (!invalid && length == 1 && command[0] == '0') {
         alerts = false;
+      }
+      else if (!invalid && length == 1 && command[0] == 'R') {
+        startGame();
       }
       else if (!invalid && length == 3 && command[0] == 'T'
                && isDigit(command[1]) && isDigit(command[2])) {
@@ -60,6 +136,7 @@ void loop() {
     }
   }
 
+  // Remote control
   if (IrReceiver.decode()) {
     int button = IrReceiver.decodedIRData.command;
 
@@ -69,6 +146,13 @@ void loop() {
     IrReceiver.resume();
   }
 
+  // Run game instead of normal monitoring
+  if (gameState != 0) {
+    reactionRush();
+    return;
+  }
+
+  // Read sensors
   if (millis() - lastRead >= 2000) {
     lastRead = millis();
 
@@ -83,6 +167,7 @@ void loop() {
     digitalWrite(3, LOW);
 
     long duration = pulseIn(4, HIGH, 30000);
+
     distance = duration * 0.0343 / 2;
 
     if (duration == 0) distance = -1;
@@ -106,6 +191,7 @@ void loop() {
     Serial.println(alerts);
   }
 
+  // Normal LED alerts
   digitalWrite(5, alerts && distance >= 2 && distance < threshold);
   digitalWrite(6, alerts && distance >= threshold && distance <= 80);
   digitalWrite(9, alerts && distance > 80 && distance <= 400);
