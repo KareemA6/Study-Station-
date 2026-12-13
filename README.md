@@ -59,7 +59,7 @@ I wanted to make something interactive that I could actually use in my daily lif
 These stats help the user see how their distance changes, and how often they get too close and how long they study.
 
 The light sensor gives a value between 0 and 1023, I convert the number to percentage this code :
-"Percentage = raw value / 1023 × 100"
+'Percentage = raw value / 1023 × 100'
 
 This shows the relative light level.
 
