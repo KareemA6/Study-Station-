@@ -109,6 +109,11 @@ If I were to do this project again, I would start earlier, focus on organizing t
 
 I used AI assistance to help me with troubleshooting and code development. I connected the hardware and tested every component to make sure it works perfectly.
 
+## BYTE wiring diagram and setup pictures
+
+
+
+
 ## Demo video
 
 [Add video link here]
