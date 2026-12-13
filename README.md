@@ -108,7 +108,3 @@ If I were to do this project again, I would start earlier, focus on organizing t
 - ChatGPT
 
 I used AI assistance to help me with troubleshooting and code development. I connected the hardware and tested every component to make sure it works perfectly.
-
-## Demo video
-
-[Add video link here]
