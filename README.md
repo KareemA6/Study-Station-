@@ -2,9 +2,11 @@
 
 ## Concept
 
-I made BYTE because I often lose track of time and get distracted while studying.
+Whenever I study, I often lose track of time and keep taking breaks, I easily get distracted by the notifications I get on my phone and start scrolling through social media. This gave me the idea of creating BYTE.
 
-BYTE helps me keep track of my study time without using my phone. It has a study timer, remote controls, distance warnings and sensors that measure light, temperature and humidity. It also has two games to play during breaks: Reaction Rush and Memory Match.
+BYTE is my study companion that helps me manage my time and monitor my study environment. I can control my study sessions using a remote, check the conditions around my desk and I can play mini games during breaks so that I don't get distracted by my phone.
+
+I wanted to make something interactive that I could actually use in my daily life, and that will help me fix my problems with managing time.
 
 ## Components
 
@@ -46,21 +48,20 @@ BYTE helps me keep track of my study time without using my phone. It has a study
 ## Statistics
 
 - Minimum, maximum and average distance
-- Average of the last 10 readings
-- Distance trend
+- Average distance
+- Moving close or further away
 - Number of distance warnings
 - Time above and below the distance limit
 - Time when the minimum and maximum were measured
 - Total measurements
 - Study time, pauses and best reaction time
 
-These statistics help the user see how their distance changes, how often they get too close and how long they study.
+These stats help the user see how their distance changes, and how often they get too close and how long they study.
 
-The light sensor gives a value between 0 and 1023. I convert it into a percentage using:
+The light sensor gives a value between 0 and 1023, I convert the number to percentage this code :
+"Percentage = raw value / 1023 × 100"
 
-`Percentage = raw value / 1023 × 100`
-
-This shows the relative light level, not lux.
+This shows the relative light level.
 
 ## How to run
 
@@ -90,15 +91,13 @@ This shows the relative light level, not lux.
 
 ## Process & reflection
 
-I started by testing my components separately. Once they worked, I combined them and started making my dashboard.
+I started by testing my components separately then uploading each component code to github. Once they worked I combined them all and started working on my dashboard.
 
-I tried adding a joystick, buzzer, LCD and absence detection, but removed them because they caused problems.
+I tried making a game with a joystick but I couldn't get the joystick to start working in the game even tho the codes in Arduino were working perfectly fine. Instead I made 2 small games that I can play during a small break, and hopefully in the future I will be adding more entertaining mini games.
 
-My biggest problem was the delay between Arduino and Node-RED. I tested different solutions and eventually added a timer-based workaround that helped.
+One of my biggest problems was the delay between Arduino and Node-Red. I tried different solutions and found out Node-Red was the problem so I added a function called "serial delay fix" with this code on the start up `setInterval(() => { }, 10);`.
 
-Next time, I would plan my project better, organize my wires and spend more time learning the code before adding more features.
-
-The distance sensor cannot detect if someone is actually concentrating. The study timer also resets when leaving or refreshing its page.
+If I were to do this project again, I would start earlier, focus on organizing the wires, and add more components to make the project look neat and more entertaining/interactive.
 
 ## Sources & tools
 
@@ -108,7 +107,7 @@ The distance sensor cannot detect if someone is actually concentrating. The stud
 - GitHub
 - ChatGPT
 
-I used ChatGPT a lot for ideas, generating code, fixing errors and writing documentation. I connected the components and tested the project myself.
+I used AI assistance to help me with troubleshooting and code development. I connected the hardware and tested every component to make sure it works perfectly.
 
 ## Demo video
 
