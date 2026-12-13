@@ -8,18 +8,256 @@
         "env": []
     },
     {
+        "id": "d1357c909c0adf45",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM3",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "\\n",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "ef40d6d69bad74db",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "c561f6ee63d6888b",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "b03575adec5994a6",
+        "type": "ui-page",
+        "name": "My Dashboard",
+        "ui": "ef40d6d69bad74db",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "c561f6ee63d6888b",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "456321b466aa9ffe",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "b03575adec5994a6",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "e17ef18996f1860e",
+        "type": "ui-page",
+        "name": "Statistics",
+        "ui": "ef40d6d69bad74db",
+        "path": "/statistics",
+        "icon": "chart-line",
+        "layout": "grid",
+        "theme": "c561f6ee63d6888b",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "3f7696f366bb3bb7",
+        "type": "ui-group",
+        "name": "Distance statistics",
+        "page": "e17ef18996f1860e",
+        "width": "12",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "dd938a4d60e79bdc",
+        "type": "ui-page",
+        "name": "Break Arcade",
+        "ui": "ef40d6d69bad74db",
+        "path": "/arcade",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "c561f6ee63d6888b",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 3,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "c8d5f99e70763540",
+        "type": "ui-group",
+        "name": "Reaction Rush",
+        "page": "dd938a4d60e79bdc",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "246cb6e9d1724d37",
+        "type": "ui-group",
+        "name": "Memory Match",
+        "page": "dd938a4d60e79bdc",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
         "id": "f3763ed2179c6ab6",
         "type": "serial in",
         "z": "0ef1522cef5c212c",
         "name": "",
         "serial": "d1357c909c0adf45",
-        "x": 130,
+        "x": 90,
         "y": 280,
         "wires": [
             [
                 "df1d1beecc8a649d",
                 "694da86244483184",
-                "7ac85795af631cec"
+                "7ac85795af631cec",
+                "45fd6039bee22438",
+                "8081ef7bbe870449"
             ]
         ]
     },
@@ -32,7 +270,8 @@
         "tosidebar": true,
         "console": false,
         "tostatus": false,
-        "complete": "false",
+        "complete": "payload",
+        "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
         "x": 320,
@@ -77,7 +316,7 @@
         "z": "0ef1522cef5c212c",
         "name": "Light",
         "group": "456321b466aa9ffe",
-        "order": 5,
+        "order": 6,
         "value": "payload",
         "valueType": "msg",
         "width": 3,
@@ -119,8 +358,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 530,
-        "y": 260,
+        "x": 590,
+        "y": 240,
         "wires": [
             []
         ]
@@ -131,7 +370,7 @@
         "z": "0ef1522cef5c212c",
         "name": "Temperature",
         "group": "456321b466aa9ffe",
-        "order": 7,
+        "order": 8,
         "value": "payload",
         "valueType": "msg",
         "width": 3,
@@ -173,8 +412,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 550,
-        "y": 300,
+        "x": 610,
+        "y": 280,
         "wires": [
             []
         ]
@@ -185,7 +424,7 @@
         "z": "0ef1522cef5c212c",
         "name": "Humidity",
         "group": "456321b466aa9ffe",
-        "order": 6,
+        "order": 7,
         "value": "payload",
         "valueType": "msg",
         "width": 3,
@@ -227,8 +466,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 540,
-        "y": 340,
+        "x": 600,
+        "y": 320,
         "wires": [
             []
         ]
@@ -239,7 +478,7 @@
         "z": "0ef1522cef5c212c",
         "name": "Screen distance",
         "group": "456321b466aa9ffe",
-        "order": 4,
+        "order": 5,
         "value": "payload",
         "valueType": "msg",
         "width": 3,
@@ -281,8 +520,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 560,
-        "y": 380,
+        "x": 620,
+        "y": 360,
         "wires": [
             []
         ]
@@ -294,7 +533,7 @@
         "group": "456321b466aa9ffe",
         "name": "Temperature chart",
         "label": "Temperature history",
-        "order": 8,
+        "order": 9,
         "chartType": "line",
         "category": "Temperature",
         "categoryType": "str",
@@ -319,7 +558,7 @@
         "showLegend": true,
         "removeOlder": "10",
         "removeOlderUnit": "60",
-        "removeOlderPoints": "",
+        "removeOlderPoints": "100",
         "colors": [
             "#0095ff",
             "#ff0000",
@@ -343,8 +582,8 @@
         "height": 8,
         "className": "",
         "interpolation": "linear",
-        "x": 570,
-        "y": 420,
+        "x": 630,
+        "y": 400,
         "wires": [
             []
         ]
@@ -356,7 +595,7 @@
         "group": "456321b466aa9ffe",
         "name": "Distance chart",
         "label": "Distance history",
-        "order": 9,
+        "order": 10,
         "chartType": "line",
         "category": "Distance",
         "categoryType": "str",
@@ -381,7 +620,7 @@
         "showLegend": true,
         "removeOlder": "10",
         "removeOlderUnit": "60",
-        "removeOlderPoints": "",
+        "removeOlderPoints": "100",
         "colors": [
             "#0095ff",
             "#ff0000",
@@ -405,8 +644,8 @@
         "height": 8,
         "className": "",
         "interpolation": "linear",
-        "x": 560,
-        "y": 460,
+        "x": 620,
+        "y": 440,
         "wires": [
             []
         ]
@@ -418,7 +657,7 @@
         "name": "LED alerts",
         "label": "LED alerts",
         "group": "456321b466aa9ffe",
-        "order": 3,
+        "order": 4,
         "width": 0,
         "height": 0,
         "passthru": false,
@@ -429,16 +668,16 @@
         "className": "",
         "layout": "row-spread",
         "clickableArea": "switch",
-        "onvalue": true,
+        "onvalue": "1",
         "onvalueType": "str",
         "onicon": "",
         "oncolor": "",
-        "offvalue": false,
+        "offvalue": "0",
         "offvalueType": "str",
         "officon": "",
         "offcolor": "",
-        "x": 310,
-        "y": 840,
+        "x": 650,
+        "y": 620,
         "wires": [
             [
                 "792ff6b4e6f85904"
@@ -451,8 +690,8 @@
         "z": "0ef1522cef5c212c",
         "name": "",
         "serial": "d1357c909c0adf45",
-        "x": 510,
-        "y": 920,
+        "x": 1050,
+        "y": 480,
         "wires": []
     },
     {
@@ -463,7 +702,7 @@
         "name": "Distance slider",
         "label": "Distance warning (cm)",
         "tooltip": "",
-        "order": 10,
+        "order": 11,
         "width": 0,
         "height": 0,
         "passthru": false,
@@ -482,8 +721,8 @@
         "colorTrack": "",
         "colorThumb": "",
         "showTextField": false,
-        "x": 340,
-        "y": 780,
+        "x": 580,
+        "y": 480,
         "wires": [
             [
                 "8625093eb16d6935"
@@ -502,8 +741,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 490,
-        "y": 840,
+        "x": 830,
+        "y": 480,
         "wires": [
             [
                 "792ff6b4e6f85904"
@@ -522,8 +761,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 570,
-        "y": 700,
+        "x": 650,
+        "y": 740,
         "wires": [
             [
                 "ed4bfb3b56ccbc59",
@@ -560,7 +799,7 @@
         "className": "",
         "value": "payload.average",
         "valueType": "msg",
-        "x": 780,
+        "x": 900,
         "y": 620,
         "wires": []
     },
@@ -584,7 +823,7 @@
         "className": "",
         "value": "payload.movingAverage",
         "valueType": "msg",
-        "x": 800,
+        "x": 920,
         "y": 660,
         "wires": []
     },
@@ -608,7 +847,7 @@
         "className": "",
         "value": "payload.count",
         "valueType": "msg",
-        "x": 800,
+        "x": 920,
         "y": 700,
         "wires": []
     },
@@ -632,7 +871,7 @@
         "className": "",
         "value": "payload.max",
         "valueType": "msg",
-        "x": 780,
+        "x": 900,
         "y": 580,
         "wires": []
     },
@@ -656,7 +895,7 @@
         "className": "",
         "value": "payload.min",
         "valueType": "msg",
-        "x": 780,
+        "x": 900,
         "y": 540,
         "wires": []
     },
@@ -691,8 +930,8 @@
         "enablePointerup": false,
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
-        "x": 340,
-        "y": 700,
+        "x": 400,
+        "y": 740,
         "wires": [
             [
                 "ba60ec21103ca0f9"
@@ -711,8 +950,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 100,
-        "y": 780,
+        "x": 320,
+        "y": 520,
         "wires": [
             [
                 "11daf29f0a7a3b44"
@@ -745,7 +984,7 @@
         "className": "",
         "value": "payload.minTime",
         "valueType": "msg",
-        "x": 820,
+        "x": 940,
         "y": 740,
         "wires": []
     },
@@ -769,7 +1008,7 @@
         "className": "",
         "value": "payload.maxTime",
         "valueType": "msg",
-        "x": 820,
+        "x": 940,
         "y": 780,
         "wires": []
     },
@@ -793,7 +1032,7 @@
         "className": "",
         "value": "payload.events",
         "valueType": "msg",
-        "x": 820,
+        "x": 940,
         "y": 820,
         "wires": []
     },
@@ -817,7 +1056,7 @@
         "className": "",
         "value": "payload.below",
         "valueType": "msg",
-        "x": 820,
+        "x": 940,
         "y": 860,
         "wires": []
     },
@@ -841,7 +1080,7 @@
         "className": "",
         "value": "payload.above",
         "valueType": "msg",
-        "x": 820,
+        "x": 940,
         "y": 900,
         "wires": []
     },
@@ -865,7 +1104,7 @@
         "className": "",
         "value": "payload.trend",
         "valueType": "msg",
-        "x": 800,
+        "x": 920,
         "y": 940,
         "wires": []
     },
@@ -876,22 +1115,24 @@
         "group": "456321b466aa9ffe",
         "page": "",
         "ui": "",
-        "name": "Study Station header",
-        "order": 2,
+        "name": "Byte",
+        "order": 3,
         "width": "6",
-        "height": "3",
+        "height": "5",
         "head": "",
-        "format": "<template>\n    <div class=\"study-header\">\n        <h1>Study Station</h1>\n        <p>Smart study environment monitor</p>\n        <h2>{{ time }}</h2>\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            time: \"\",\n            timer: null\n        }\n    },\n    mounted() {\n        this.updateClock();\n        this.timer = setInterval(this.updateClock, 1000);\n    },\n    unmounted() {\n        clearInterval(this.timer);\n    },\n    methods: {\n        updateClock() {\n            this.time = new Date().toLocaleTimeString(\"en-GB\");\n        }\n    }\n}\n</script>\n\n<style>\n.study-header {\n    background: #1e293b;\n    color: white;\n    padding: 20px;\n    border-radius: 12px;\n    text-align: center;\n}\n\n.study-header h1 {\n    color: #38bdf8;\n    font-size: 28px;\n}\n\n.study-header h2 {\n    margin-top: 15px;\n    font-size: 32px;\n}\n</style>",
+        "format": "\n<template>\n  <div style=\"text-align:center\">\n    <h1>Byte</h1>\n    <p>Amazing studystation</p>\n    <h3>{{ mode }}</h3>\n    <h1>{{ clock }}</h1>\n    <progress :value=\"focused\" :max=\"seconds + focused || duration\"></progress>\n\n    <p>\n      <select v-model.number=\"duration\" :disabled=\"seconds > 0\">\n        <option :value=\"30\">Demo</option>\n        <option :value=\"900\">15 min</option>\n        <option :value=\"1500\">25 min</option>\n      </select>\n    </p>\n\n    <v-btn size=\"small\" variant=\"outlined\" @click=\"toggle\">\n      {{ mode === \"Focus\" ? \"Pause\" : seconds ? \"Resume\" : \"Study\" }}\n    </v-btn>\n    <v-btn size=\"small\" variant=\"outlined\" @click=\"pause('Break')\">Break</v-btn>\n    <v-btn size=\"small\" variant=\"outlined\" @click=\"stop\">Stop</v-btn>\n\n    <p><small>Remote: ▶ Study/Pause · 3 Break · 0 Stop</small></p>\n\n    <hr>\n    <p>Study time: {{ focused }}s | Pauses: {{ pauses }}</p>\n    <p>{{ light === null ? \"Waiting for light data\" :\n      light < 20 ? \"Too dark! Turn on a lamp.\" : \"Good lighting!\" }}</p>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      duration: 1500, seconds: 0, focused: 0,\n      pauses: 0, light: null, mode: \"Ready\", timer: null\n    }\n  },\n  computed: {\n    clock() {\n      let s = this.mode === \"Ready\" ? this.duration : this.seconds;\n      return Math.floor(s / 60) + \":\" + String(s % 60).padStart(2, \"0\");\n    }\n  },\n  methods: {\n    receive(msg) {\n      let text = String(msg.payload).trim();\n      if (text.startsWith(\"Light:\")) {\n        let n = Number(text.slice(6));\n        if (n >= 0 && n <= 1023) this.light = n / 10.23;\n      }\n      if (text === \"Remote: 64\") this.toggle();\n      if (text === \"Remote: 94\") this.pause(\"Break\");\n      if (text === \"Remote: 22\") this.stop();\n    },\n    toggle() {\n      if (this.mode === \"Focus\") return this.pause(\"Paused\");\n      if (!this.seconds) {\n        this.seconds = this.duration;\n        this.focused = this.pauses = 0;\n      }\n      this.mode = \"Focus\";\n    },\n    pause(mode) {\n      if (!this.seconds) return;\n      if (this.mode === \"Focus\") this.pauses++;\n      this.mode = mode;\n    },\n    stop() {\n      this.seconds = this.focused = this.pauses = 0;\n      this.mode = \"Ready\";\n    }\n  },\n  mounted() {\n    this.$socket.on(\"msg-input:\" + this.id, this.receive);\n    this.timer = setInterval(() => {let colors = {\n  Focus: \"S\",\n  Paused: \"P\",\n  Break: \"B\",\n  Complete: \"B\",\n  Ready: \"N\"\n};\n\nthis.send({payload: colors[this.mode]});\n      if (this.mode === \"Focus\") {\n        this.seconds--;\n        this.focused++;\n        if (!this.seconds) this.mode = \"Complete\";\n      }\n    }, 1000);\n  },\n  unmounted() {\n    clearInterval(this.timer);\n    this.$socket.off(\"msg-input:\" + this.id, this.receive);\n  }\n}\n</script>\n",
         "noerr": 0,
         "storeOutMessages": true,
         "passthru": true,
         "resendOnRefresh": true,
         "templateScope": "local",
         "className": "",
-        "x": 820,
-        "y": 1000,
+        "x": 290,
+        "y": 180,
         "wires": [
-            []
+            [
+                "c06de24951c42008"
+            ]
         ]
     },
     {
@@ -899,7 +1140,7 @@
         "type": "ui-text",
         "z": "0ef1522cef5c212c",
         "group": "456321b466aa9ffe",
-        "order": 1,
+        "order": 2,
         "width": 0,
         "height": 0,
         "name": "Raw light",
@@ -914,178 +1155,238 @@
         "className": "",
         "value": "raw",
         "valueType": "msg",
-        "x": 540,
-        "y": 220,
+        "x": 600,
+        "y": 200,
         "wires": []
     },
     {
-        "id": "d1357c909c0adf45",
-        "type": "serial-port",
+        "id": "1d23a13e3ebcacc1",
+        "type": "ui-button",
+        "z": "0ef1522cef5c212c",
+        "group": "c8d5f99e70763540",
         "name": "",
-        "serialport": "COM3",
-        "serialbaud": "9600",
-        "databits": 8,
-        "parity": "none",
-        "stopbits": 1,
-        "waitfor": "",
-        "dtr": "none",
-        "rts": "none",
-        "cts": "none",
-        "dsr": "none",
-        "newline": "\\n",
-        "bin": "false",
-        "out": "char",
-        "addchar": "\\n",
-        "responsetimeout": 10000
-    },
-    {
-        "id": "456321b466aa9ffe",
-        "type": "ui-group",
-        "name": "Group 1",
-        "page": "b03575adec5994a6",
-        "width": 6,
-        "height": 1,
-        "order": 1,
+        "label": "Start Game",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
         "className": "",
-        "visible": true,
-        "disabled": false,
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "R",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 830,
+        "y": 400,
+        "wires": [
+            [
+                "249836babad12b9d"
+            ]
+        ]
     },
     {
-        "id": "3f7696f366bb3bb7",
-        "type": "ui-group",
-        "name": "Distance statistics",
-        "page": "e17ef18996f1860e",
-        "width": "12",
-        "height": 1,
-        "order": 1,
-        "showTitle": true,
+        "id": "8081ef7bbe870449",
+        "type": "function",
+        "z": "0ef1522cef5c212c",
+        "name": "Reaction Rush",
+        "func": "let text = String(msg.payload).trim();\n\nif (!text.startsWith(\"Rush: \")) return null;\n\nlet result = text.slice(6);\n\nif (/^\\d+$/.test(result)) {\n    let time = Number(result);\n    let best = context.get(\"best\");\n\n    if (time > 5000) return null;\n\n    if (best == null || time < best) {\n        best = time;\n        context.set(\"best\", best);\n    }\n\n    return [\n        { payload: \"Round complete!\" },\n        { payload: time + \" ms\" },\n        { payload: best + \" ms\" }\n    ];\n}\n\nreturn [{ payload: result }, null, null];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 80,
+        "wires": [
+            [
+                "8665bf1c614c7124"
+            ],
+            [
+                "8c90af7c89bcb940"
+            ],
+            [
+                "3edc7d6e45dc96af"
+            ]
+        ]
+    },
+    {
+        "id": "8665bf1c614c7124",
+        "type": "ui-text",
+        "z": "0ef1522cef5c212c",
+        "group": "c8d5f99e70763540",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "Game status",
+        "label": "Game status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
         "className": "",
-        "visible": "true",
-        "disabled": "false",
-        "groupType": "default",
-        "keepLoaded": false,
-        "tab": ""
+        "value": "payload",
+        "valueType": "msg",
+        "x": 550,
+        "y": 40,
+        "wires": []
     },
     {
-        "id": "b03575adec5994a6",
-        "type": "ui-page",
-        "name": "My Dashboard",
-        "ui": "ef40d6d69bad74db",
-        "path": "/page1",
-        "icon": "home",
-        "layout": "grid",
-        "theme": "c561f6ee63d6888b",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
-        ],
-        "tabs": [],
-        "untabbedGroups": "tabs",
-        "order": 1,
-        "className": "",
-        "visible": "true",
-        "disabled": "false"
-    },
-    {
-        "id": "e17ef18996f1860e",
-        "type": "ui-page",
-        "name": "Statistics",
-        "ui": "ef40d6d69bad74db",
-        "path": "/statistics",
-        "icon": "chart-line",
-        "layout": "grid",
-        "theme": "c561f6ee63d6888b",
-        "breakpoints": [
-            {
-                "name": "Default",
-                "px": "0",
-                "cols": "3"
-            },
-            {
-                "name": "Tablet",
-                "px": "576",
-                "cols": "6"
-            },
-            {
-                "name": "Small Desktop",
-                "px": "768",
-                "cols": "9"
-            },
-            {
-                "name": "Desktop",
-                "px": "1024",
-                "cols": "12"
-            }
-        ],
-        "tabs": [],
-        "untabbedGroups": "tabs",
+        "id": "8c90af7c89bcb940",
+        "type": "ui-text",
+        "z": "0ef1522cef5c212c",
+        "group": "c8d5f99e70763540",
         "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Reaction time",
+        "label": "Reaction time",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
         "className": "",
-        "visible": "true",
-        "disabled": "false"
+        "value": "payload",
+        "valueType": "msg",
+        "x": 560,
+        "y": 80,
+        "wires": []
     },
     {
-        "id": "ef40d6d69bad74db",
-        "type": "ui-base",
-        "name": "My Dashboard",
-        "path": "/dashboard",
-        "appIcon": "",
-        "includeClientData": true,
-        "acceptsClientConfig": [
-            "ui-notification",
-            "ui-control"
-        ],
-        "showPathInSidebar": false,
-        "headerContent": "page",
-        "navigationStyle": "default",
-        "titleBarStyle": "default",
-        "showReconnectNotification": true,
-        "notificationDisplayTime": 1,
-        "showDisconnectNotification": true,
-        "allowInstall": false
+        "id": "3edc7d6e45dc96af",
+        "type": "ui-text",
+        "z": "0ef1522cef5c212c",
+        "group": "c8d5f99e70763540",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Personal best",
+        "label": "Personal best",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 560,
+        "y": 120,
+        "wires": []
     },
     {
-        "id": "c561f6ee63d6888b",
-        "type": "ui-theme",
-        "name": "Default Theme",
-        "colors": {
-            "surface": "#fcfcfd",
-            "primary": "#0d74ce",
-            "bgPage": "#f9f9fb",
-            "groupBg": "#ffffff",
-            "groupOutline": "#d9d9e0"
-        },
-        "sizes": {
-            "density": "default",
-            "pagePadding": "12px",
-            "groupGap": "12px",
-            "groupBorderRadius": "4px",
-            "widgetGap": "12px"
-        }
+        "id": "249836babad12b9d",
+        "type": "serial out",
+        "z": "0ef1522cef5c212c",
+        "name": "",
+        "serial": "d1357c909c0adf45",
+        "x": 1050,
+        "y": 400,
+        "wires": []
     },
     {
-        "id": "774a861b798f8efe",
+        "id": "6ee91652541338c1",
+        "type": "ui-template",
+        "z": "0ef1522cef5c212c",
+        "group": "246cb6e9d1724d37",
+        "page": "",
+        "ui": "",
+        "name": "Memory Match",
+        "order": 1,
+        "width": "6",
+        "height": "8",
+        "head": "",
+        "format": "\n<template>\n  <div class=\"memory\">\n    <h2>Memory Match</h2>\n    <p>Moves: {{ moves }} | Pairs: {{ matched.length / 2 }}/6</p>\n\n    <div class=\"tiles\">\n      <button v-for=\"(card,i) in cards\" :key=\"i\" @click=\"flip(i)\">\n        {{ open.includes(i) || matched.includes(i) ? card : '?' }}\n      </button>\n    </div>\n\n    <h3 v-if=\"matched.length === 12\">You win!</h3>\n    <v-btn @click=\"reset\">New game</v-btn>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      cards: [], open: [], matched: [], moves: 0\n    }\n  },\n\n  methods: {\n    reset() {\n      let items = [\"🍎\",\"⭐\",\"💎\",\"⚡\",\"🍒\",\"👑\"];\n      this.cards = [...items, ...items].sort(() => Math.random() - 0.5);\n      this.open = [];\n      this.matched = [];\n      this.moves = 0;\n    },\n\n    flip(i) {\n      if (this.matched.includes(i) || this.open.includes(i)) return;\n      if (this.open.length === 2) this.open = [];\n\n      this.open.push(i);\n\n      if (this.open.length === 2) {\n        this.moves++;\n        let [a,b] = this.open;\n\n        if (this.cards[a] === this.cards[b]) {\n          this.matched.push(a,b);\n          this.open = [];\n        }\n      }\n    }\n  },\n\n  mounted() {\n    this.reset();\n  }\n}\n</script>\n\n<style>\n.memory {\n  background: #111827;\n  color: white;\n  padding: 15px;\n  text-align: center;\n  border-radius: 12px;\n}\n.memory .tiles {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  gap: 8px;\n  margin: 15px 0;\n}\n.memory .tiles button {\n  background: #334155;\n  border-radius: 8px;\n  height: 65px;\n  font-size: 30px;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 140,
+        "y": 760,
+        "wires": [
+            [
+                "b9b0bfa6014fd73c"
+            ]
+        ]
+    },
+    {
+        "id": "b9b0bfa6014fd73c",
+        "type": "ui-text",
+        "z": "0ef1522cef5c212c",
+        "group": "246cb6e9d1724d37",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Memory Match",
+        "label": "Match all the cards in as few moves as possible!",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 280,
+        "y": 880,
+        "wires": []
+    },
+    {
+        "id": "cedeee3581d52836",
+        "type": "function",
+        "z": "0ef1522cef5c212c",
+        "name": "Serial latency workaround",
+        "func": "",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "setInterval(() => { }, 10);",
+        "finalize": "",
+        "libs": [],
+        "x": 170,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c06de24951c42008",
+        "type": "serial out",
+        "z": "0ef1522cef5c212c",
+        "name": "",
+        "serial": "d1357c909c0adf45",
+        "x": 450,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "d78ea5e4cb830db8",
         "type": "global-config",
         "env": [],
         "modules": {
