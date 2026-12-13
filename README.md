@@ -1,78 +1,115 @@
-# Study Station
+# BYTE – Smart Studystation
 
-## Project concept
+## Concept
 
-My project monitors my study environment by measuring light, temperature, humidity and distance. It uses an Arduino UNO and a Node-RED dashboard.
+I made BYTE because I often lose track of time and get distracted while studying.
 
-## Target tier
-
-Tier 2
+BYTE helps me keep track of my study time without using my phone. It has a study timer, remote controls, distance warnings and sensors that measure light, temperature and humidity. It also has two games to play during breaks: Reaction Rush and Memory Match.
 
 ## Components
 
 - Arduino UNO
-- Breadboard
-- LDR light sensor
 - DHT11 sensor
-- HC-SR04 distance sensor
+- Ultrasonic sensor
+- Light sensor (LDR)
 - IR receiver and remote
 - RGB LED
-- Resistors and jumper wires
+- Push button
+- Breadboard, resistors and wires
 
-## How it works
+## Tier 2
 
-The Arduino reads the sensors every 2 seconds and sends the data to Node-RED at 9600 baud.
+### Tier 1 checklist
 
-The RGB LED changes colour depending on the distance:
+- [x] Creative concept
+- [x] At least 2 sensors
+- [x] Output reacting to sensor data
+- [x] Serial communication
+- [x] Data validation
+- [x] Live gauges and charts
+- [x] At least 2 statistics
+- [x] Dashboard warning
+- [x] Raw and converted analog values
+- [x] Code with functions and comments
 
-- Red: Too close
-- Green: Normal distance
-- Blue: Far away
+### Tier 2 checklist
 
-The distance threshold can be changed using the dashboard slider. The LED alerts can also be turned on or off using the dashboard or remote.
+- [x] At least 3 inputs
+- [x] New component (IR remote)
+- [x] Two-way communication
+- [x] At least 2 dashboard controls
+- [x] Adjustable threshold
+- [x] Advanced statistics and reset button
+- [x] Multiple dashboard pages
+- [x] Custom HTML/CSS
 
-## Dashboard
+## Statistics
 
-The dashboard has two pages.
-
-### Study Station
-
-- Live sensor readings
-- Raw and converted light values
-- Temperature and distance charts
-- LED switch
-- Distance threshold slider
-- Custom header and clock
-
-### Statistics
-
-- Minimum and maximum distance with timestamps
-- Average and moving average
-- Number of measurements
-- Threshold crossings
-- Time above and below the threshold
+- Minimum, maximum and average distance
+- Average of the last 10 readings
 - Distance trend
-- Reset button
+- Number of distance warnings
+- Time above and below the distance limit
+- Time when the minimum and maximum were measured
+- Total measurements
+- Study time, pauses and best reaction time
 
-Invalid measurements and unsupported serial commands are filtered out.
+These statistics help the user see how their distance changes, how often they get too close and how long they study.
+
+The light sensor gives a value between 0 and 1023. I convert it into a percentage using:
+
+`Percentage = raw value / 1023 × 100`
+
+This shows the relative light level, not lux.
 
 ## How to run
 
-1. Connect the Arduino and sensors.
-2. Install the required Arduino libraries (DHT, Adafruit Unified Sensor and IRremote).
-3. Upload the combined Arduino code.
-4. Start Node-RED.
-5. Install the serial port and Dashboard 2.0 packages.
-6. Import the JSON dashboard file.
-7. Select the correct COM port and deploy.
-8. Open http://localhost:1880/dashboard.
+**Software:**
+- Arduino IDE
+- Node.js
+- Node-RED
 
-## Problems and reflection
+**Arduino libraries:**
+- DHT sensor library
+- Adafruit Unified Sensor
+- IRremote
 
-I had some problems with wiring, incorrect sensor readings and the COM port. Testing the components separately helped me find and fix these problems.
+**Node-RED packages:**
+- `@flowfuse/node-red-dashboard`
+- `node-red-node-serialport`
 
-During this project, I learned how sensors work, how Arduino communicates with Node-RED and how sensor data can be displayed on a dashboard.
+### Steps
 
-The light percentage is relative, and the distance sensor can sometimes detect nearby objects.
+1. Connect the Arduino and upload the code.
+2. Close Serial Monitor.
+3. Type `node-red` in the terminal.
+4. Open `http://localhost:1880`.
+5. Import `flows.json`.
+6. Select the correct COM port (COM3 for my setup) and set the baud rate to 9600.
+7. Deploy and open `http://localhost:1880/dashboard`.
 
-In the future, I could add an LCD screen and a study timer.
+## Process & reflection
+
+I started by testing my components separately. Once they worked, I combined them and started making my dashboard.
+
+I tried adding a joystick, buzzer, LCD and absence detection, but removed them because they caused problems.
+
+My biggest problem was the delay between Arduino and Node-RED. I tested different solutions and eventually added a timer-based workaround that helped.
+
+Next time, I would plan my project better, organize my wires and spend more time learning the code before adding more features.
+
+The distance sensor cannot detect if someone is actually concentrating. The study timer also resets when leaving or refreshing its page.
+
+## Sources & tools
+
+- Arduino IDE and libraries
+- Node-RED
+- FlowFuse Dashboard
+- GitHub
+- ChatGPT
+
+I used ChatGPT a lot for ideas, generating code, fixing errors and writing documentation. I connected the components and tested the project myself.
+
+## Demo video
+
+[Add video link here]
