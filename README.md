@@ -1,4 +1,4 @@
-# BYTE – Smart Studystation
+# BYTE – Smart Studystation 
 
 ## Concept
 
