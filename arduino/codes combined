@@ -1,3 +1,4 @@
+
 #include <DHT.h>
 #include <IRremote.hpp>
 
@@ -12,11 +13,25 @@ char command[4];
 int length = 0;
 bool invalid = false;
 
-// Reaction Rush
+// Reaction Rush variables
 int gameState = 0;
 unsigned long gameStart = 0;
 unsigned long waitTime = 0;
 
+void setup() {
+  Serial.begin(9600);
+  dht.begin();
+  IrReceiver.begin(7);
+
+  pinMode(3, OUTPUT);
+  pinMode(4, INPUT);
+  pinMode(5, OUTPUT);
+  pinMode(6, OUTPUT);
+  pinMode(9, OUTPUT);
+  pinMode(8, INPUT_PULLUP);
+}
+
+// Start a reaction game
 void startGame() {
   if (gameState != 0) return;
 
@@ -38,6 +53,7 @@ void startGame() {
   Serial.println("Rush: Wait");
 }
 
+// Control the reaction game
 void reactionRush() {
   unsigned long now = millis();
 
@@ -82,22 +98,8 @@ void reactionRush() {
   }
 }
 
-void setup() {
-  Serial.begin(9600);
-  dht.begin();
-  IrReceiver.begin(7);
-
-  pinMode(3, OUTPUT);
-  pinMode(4, INPUT);
-  pinMode(5, OUTPUT);
-  pinMode(6, OUTPUT);
-  pinMode(9, OUTPUT);
-  pinMode(8, INPUT_PULLUP);
-}
-
-void loop() {
-
-  // Serial commands
+// Receive and validate serial commands
+void readCommands() {
   while (Serial.available()) {
     char c = Serial.read();
 
@@ -135,30 +137,27 @@ void loop() {
       }
     }
   }
+}
 
-  // Remote control
+// Receive infrared remote commands
+void readRemote() {
   if (IrReceiver.decode()) {
     int button = IrReceiver.decodedIRData.command;
 
     if (!(IrReceiver.decodedIRData.flags & IRDATA_FLAGS_IS_REPEAT)) {
-    Serial.print("Remote: ");
-    Serial.println(button);
-   }
-    
+      Serial.print("Remote: ");
+      Serial.println(button);
+    }
 
     if (button == 12) alerts = true;
     if (button == 24) alerts = false;
 
     IrReceiver.resume();
   }
+}
 
-  // Run game instead of normal monitoring
-  if (gameState != 0) {
-    reactionRush();
-    return;
-  }
-
-  // Read sensors
+// Read and send sensor values every 2 seconds
+void readSensors() {
   if (millis() - lastRead >= 2000) {
     lastRead = millis();
 
@@ -196,9 +195,25 @@ void loop() {
     Serial.print("Alerts: ");
     Serial.println(alerts);
   }
+}
 
-  // Normal LED alerts
+// Set LED colour according to distance
+void updateLED() {
   digitalWrite(5, alerts && distance >= 2 && distance < threshold);
   digitalWrite(6, alerts && distance >= threshold && distance <= 80);
   digitalWrite(9, alerts && distance > 80 && distance <= 400);
+}
+
+// Main program
+void loop() {
+  readCommands();
+  readRemote();
+
+  if (gameState != 0) {
+    reactionRush();
+    return;
+  }
+
+  readSensors();
+  updateLED();
 }
