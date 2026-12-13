@@ -139,6 +139,8 @@ void loop() {
   // Remote control
   if (IrReceiver.decode()) {
     int button = IrReceiver.decodedIRData.command;
+    Serial.print("Remote: ");
+    Serial.println(button);
 
     if (button == 12) alerts = true;
     if (button == 24) alerts = false;
